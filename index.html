@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>装机小助手 · PC Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">⌘</span> 装机小助手</a><span class="top-note">BUILD YOUR NEXT PC</span></header>
+  <main class="shell">
+    <section class="intro"><div><p class="eyebrow">PC BUILDER / 2026</p><h1>搭一台，<span>刚刚好。</span></h1><p class="lead">按你的用途挑选配置，实时估算预算。零基础也能轻松开始。</p></div><div class="intro-icon" aria-hidden="true">▦</div></section>
+    <section class="layout">
+      <div class="panel builder"><div class="panel-head"><div><p class="eyebrow">01 — YOUR BUILD</p><h2>选择你的配置</h2></div><button id="reset" class="text-button">重置 ↺</button></div>
+        <div class="presets"><button class="preset active" data-preset="office">📚 日常办公</button><button class="preset" data-preset="gaming">🎮 游戏娱乐</button><button class="preset" data-preset="creator">🎨 内容创作</button></div>
+        <div id="parts" class="parts"></div>
+        <div class="note">💡 价格为参考估算，实际购买请以商家报价为准。</div>
+      </div>
+      <aside class="panel summary"><p class="eyebrow">02 — SUMMARY</p><h2>配置清单</h2><div id="summary" class="summary-list"></div><div class="total"><span>预计总价</span><strong id="total">¥0</strong></div><button id="copy" class="primary">复制配置清单 <span>↗</span></button><p id="toast" class="toast" aria-live="polite"></p><div class="summary-foot">你的预算搭配，随时可以调整。</div></aside>
+    </section>
+    <footer>MADE FOR PC BUILDERS <span>·</span> 装机从了解开始</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+const categories=[
+ {id:'cpu',name:'处理器',icon:'◉',desc:'决定运算能力',items:[['Intel Core i3-14100',899],['AMD Ryzen 5 7500F',1099],['Intel Core i5-14600KF',1899],['AMD Ryzen 7 9700X',2599]]},
+ {id:'gpu',name:'显卡',icon:'▰',desc:'影响游戏与图形性能',items:[['集成显卡',0],['NVIDIA RTX 4060',2299],['AMD RX 7700 XT',3199],['NVIDIA RTX 4070 SUPER',4699]]},
+ {id:'ram',name:'内存',icon:'▤',desc:'多任务建议 32GB',items:[['16GB DDR5',299],['32GB DDR5',549],['64GB DDR5',999]]},
+ {id:'storage',name:'固态硬盘',icon:'▱',desc:'系统与软件的存储空间',items:[['1TB NVMe SSD',399],['2TB NVMe SSD',699],['4TB NVMe SSD',1399]]},
+ {id:'board',name:'主板',icon:'▦',desc:'连接并支持各项硬件',items:[['入门级主板',599],['主流级主板',999],['高端级主板',1699]]},
+ {id:'psu',name:'电源',icon:'ϟ',desc:'为整机稳定供电',items:[['550W 80+ 铜牌',299],['650W 80+ 金牌',499],['850W 80+ 金牌',799]]},
+ {id:'case',name:'机箱',icon:'▣',desc:'散热与桌面风格',items:[['简约中塔机箱',299],['网孔风道机箱',399],['全景海景房机箱',599]]}
+];
+const presets={office:{cpu:0,gpu:0,ram:0,storage:0,board:0,psu:0,case:0},gaming:{cpu:1,gpu:1,ram:1,storage:0,board:1,psu:1,case:1},creator:{cpu:3,gpu:3,ram:2,storage:1,board:2,psu:2,case:2}};
+let selected={...presets.office};const parts=document.querySelector('#parts');
+function render(){parts.innerHTML=categories.map(c=>`<div class="part"><div class="part-icon">${c.icon}</div><div><label>${c.name}</label><small>${c.desc}</small></div><select data-id="${c.id}" aria-label="选择${c.name}">${c.items.map(([name,price],i)=>`<option value="${i}" ${selected[c.id]===i?'selected':''}>${name} · ¥${price.toLocaleString('zh-CN')}</option>`).join('')}</select></div>`).join('');parts.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{selected[s.dataset.id]=Number(s.value);update()}));update()}
+function update(){let total=0;document.querySelector('#summary').innerHTML=categories.map(c=>{const [name,price]=c.items[selected[c.id]];total+=price;return `<div class="summary-row"><span>${c.name} · ${name}</span><span>¥${price.toLocaleString('zh-CN')}</span></div>`}).join('');document.querySelector('#total').textContent=`¥${total.toLocaleString('zh-CN')}`}
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b));selected={...presets[b.dataset.preset]};render()}));
+document.querySelector('#reset').addEventListener('click',()=>{selected={...presets.office};document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.preset==='office'));render()});
+document.querySelector('#copy').addEventListener('click',async()=>{const lines=categories.map(c=>{const [name,price]=c.items[selected[c.id]];return `${c.name}：${name}（¥${price}）`});lines.push(`预计总价：${document.querySelector('#total').textContent}`);try{await navigator.clipboard.writeText(`我的装机清单\n${lines.join('\n')}`);document.querySelector('#toast').textContent='已复制到剪贴板';setTimeout(()=>document.querySelector('#toast').textContent='',2000)}catch{document.querySelector('#toast').textContent='复制失败，请检查浏览器剪贴板权限'}});
+render();
