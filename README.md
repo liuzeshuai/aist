@@ -14,6 +14,15 @@
 
 直接用浏览器打开 `index.html`。剪贴板功能建议通过本地静态服务器或 HTTPS 页面使用。
 
+## 计算器脚本
+
+`calculator.py` 是一个命令行计算器，支持四则运算、幂、括号、常用数学函数（`sqrt`、`sin`、`log` 等）和常量（`pi`、`e`）。
+
+```bash
+python calculator.py "sqrt(16) + pi"   # 直接计算
+python calculator.py                   # 交互模式
+```
+
 ## 说明
 
 硬件型号与价格仅作演示和预算参考，购买前请核实兼容性、具体型号及实时价格。
