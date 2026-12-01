@@ -9,6 +9,7 @@
      python converter.py --list        列出所有支持的单位
 """
 
+import math
 import sys
 
 # 以“米”为基准的长度单位（1 单位 = N 米）
@@ -64,14 +65,20 @@ def convert_temperature(value, src, dst):
 
 def convert(value, src, dst):
     """把 value 从 src 单位换算为 dst 单位。"""
+    if not math.isfinite(value):
+        raise ValueError("数值必须是有限数")
     src, dst = src.lower(), dst.lower()
     if src in LENGTH and dst in LENGTH:
-        return convert_length(value, src, dst)
-    if src in WEIGHT and dst in WEIGHT:
-        return convert_weight(value, src, dst)
-    if src in TEMPERATURE and dst in TEMPERATURE:
-        return convert_temperature(value, src, dst)
-    raise ValueError(f"不支持的单位组合: {src} -> {dst}")
+        result = convert_length(value, src, dst)
+    elif src in WEIGHT and dst in WEIGHT:
+        result = convert_weight(value, src, dst)
+    elif src in TEMPERATURE and dst in TEMPERATURE:
+        result = convert_temperature(value, src, dst)
+    else:
+        raise ValueError(f"不支持的单位组合: {src} -> {dst}")
+    if not math.isfinite(result):
+        raise ValueError("换算结果超出可表示范围")
+    return result
 
 
 def format_number(value):
@@ -102,6 +109,8 @@ def main():
     except ValueError:
         raise ValueError(f"无法解析数值: {args[0]}") from None
     result = convert(value, args[1], args[2])
+    if not math.isfinite(result):
+        raise ValueError("换算结果超出可表示范围")
     print(
         f"{format_number(value)} {args[1].lower()} = "
         f"{format_number(result)} {args[2].lower()}"

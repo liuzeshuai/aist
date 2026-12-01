@@ -77,6 +77,16 @@ class ConverterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             converter.convert(1, "m", "kg")
 
+    def test_non_finite_value(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    converter.convert(value, "m", "cm")
+
+    def test_overflowing_conversion(self):
+        with self.assertRaises(ValueError):
+            converter.convert(1e308, "mi", "mm")
+
 
 if __name__ == "__main__":
     unittest.main()
