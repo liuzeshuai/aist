@@ -16,11 +16,22 @@
 
 ## 计算器脚本
 
-`calculator.py` 是一个命令行计算器，支持四则运算、幂、括号、常用数学函数（`sqrt`、`sin`、`log` 等）和常量（`pi`、`e`）。
+`calculator.py` 是一个命令行计算器，支持四则运算（`+ - * /`）、整除（`//`）、取模（`%`）、乘方（`**`）和括号。
 
 ```bash
-python calculator.py "sqrt(16) + pi"   # 直接计算
-python calculator.py                   # 交互模式
+python calculator.py "1 + 2 * 3"       # 直接计算，结果 7
+python calculator.py "(1 + 2) ** 3"    # 结果 27
+```
+
+## 单位换算脚本
+
+`converter.py` 是一个命令行单位换算工具，支持长度、重量和温度。
+
+```bash
+python converter.py 10 km m        # 长度，结果 10000 m
+python converter.py 2.5 lb kg      # 重量，结果 1.133980925 kg
+python converter.py 100 c f        # 温度，结果 212 f
+python converter.py --list         # 列出所有支持的单位
 ```
 
 ## 说明
