@@ -34,6 +34,12 @@ python converter.py 100 c f        # 温度，结果 212 f
 python converter.py --list         # 列出所有支持的单位
 ```
 
+## 测试
+
+```bash
+python -m unittest -v
+```
+
 ## 说明
 
 硬件型号与价格仅作演示和预算参考，购买前请核实兼容性、具体型号及实时价格。

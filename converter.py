@@ -52,6 +52,9 @@ def convert_temperature(value, src, dst):
     else:
         celsius = value - 273.15
 
+    if celsius < -273.15:
+        raise ValueError("温度不能低于绝对零度（-273.15 °C）")
+
     if dst == "c":
         return celsius
     if dst == "f":
@@ -99,11 +102,18 @@ def main():
     except ValueError:
         raise ValueError(f"无法解析数值: {args[0]}") from None
     result = convert(value, args[1], args[2])
-    print(f"{format_number(value)} {args[1]} = {format_number(result)} {args[2]}")
+    print(
+        f"{format_number(value)} {args[1].lower()} = "
+        f"{format_number(result)} {args[2].lower()}"
+    )
     return 0
 
 
 if __name__ == "__main__":
+    # Windows 控制台/重定向时默认可能是 gbk，确保中文提示正常显示
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     try:
         sys.exit(main())
     except Exception as exc:
