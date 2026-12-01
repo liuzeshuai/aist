@@ -14,10 +14,11 @@
     <section class="layout">
       <div class="panel builder"><div class="panel-head"><div><p class="eyebrow">01 — YOUR BUILD</p><h2>选择你的配置</h2></div><button id="reset" class="text-button">重置 ↺</button></div>
         <div class="presets"><button class="preset active" data-preset="office">📚 日常办公</button><button class="preset" data-preset="gaming">🎮 游戏娱乐</button><button class="preset" data-preset="creator">🎨 内容创作</button></div>
+        <div class="budget-control"><label for="budget">预算上限</label><div><input id="budget" type="number" min="0" step="500" placeholder="不设上限"><span>元</span></div><p id="budget-status" aria-live="polite">输入预算后会提示是否超出。</p></div>
         <div id="parts" class="parts"></div>
         <div class="note">💡 价格为参考估算，实际购买请以商家报价为准。</div>
       </div>
-      <aside class="panel summary"><p class="eyebrow">02 — SUMMARY</p><h2>配置清单</h2><div id="summary" class="summary-list"></div><div class="total"><span>预计总价</span><strong id="total">¥0</strong></div><button id="copy" class="primary">复制配置清单 <span>↗</span></button><p id="toast" class="toast" aria-live="polite"></p><div class="summary-foot">你的预算搭配，随时可以调整。</div></aside>
+      <aside class="panel summary"><p class="eyebrow">02 — SUMMARY</p><h2>配置清单</h2><div id="summary" class="summary-list"></div><div class="total"><span>预计总价</span><strong id="total">¥0</strong></div><div class="summary-actions"><button id="copy" class="primary">复制配置清单 <span>↗</span></button><button id="download" class="secondary">下载为文本文件 ↓</button></div><p id="toast" class="toast" aria-live="polite"></p><div class="summary-foot">你的预算搭配，随时可以调整。</div></aside>
     </section>
     <footer>MADE FOR PC BUILDERS <span>·</span> 装机从了解开始</footer>
   </main>
