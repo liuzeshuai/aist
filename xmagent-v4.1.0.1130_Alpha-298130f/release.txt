@@ -1,0 +1,7 @@
+发版时间：2026-11-30 20:52:09
+xmagent版本：4.1.0.1130_Alpha-298130f
+版本说明：
+- 支持设置豆包安装目录
+- OpenCode 提示词捕获
+build env AR='ar' CC='gcc' CGO_CFLAGS='-O2 -g' CGO_CPPFLAGS='' CGO_CXXFLAGS='-O2 -g' CGO_ENABLED='1' CGO_FFLAGS='-O2 -g' CGO_LDFLAGS='-O2 -g' CXX='g++' GCCGO='gccgo' GO111MODULE='' GOAMD64='v1' GOARCH='amd64' GOAUTH='netrc' GOBIN='' GOCACHE='/usr/local/go-workspace/cache' GOCACHEPROG='' GODEBUG='' GOENV='/home/gitlab-runner/.config/go/env' GOEXE='' GOEXPERIMENT='' GOFIPS140='off' GOFLAGS='' GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build2475033533=/tmp/go-build -gno-record-gcc-switches' GOHOSTARCH='amd64' GOHOSTOS='linux' GOINSECURE='' GOMOD='/home/gitlab-runner/builds/frhP2T65k/0/AIDR/host/HostAgent/go.mod' GOMODCACHE='/usr/local/go-workspace/pkg/mod' GONOPROXY='' GONOSUMDB='' GOOS='linux' GOPATH='/usr/local/go-workspace' GOPRIVATE='' GOPROXY='https://goproxy.cn,direct' GOROOT='/usr/local/go-workspace/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64' GOSUMDB='sum.golang.org' GOTELEMETRY='local' GOTELEMETRYDIR='/home/gitlab-runner/.config/go/telemetry' GOTMPDIR='' GOTOOLCHAIN='auto' GOTOOLDIR='/usr/local/go-workspace/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/pkg/tool/linux_amd64' GOVCS='' GOVERSION='go1.26.0' GOWORK='' PKG_CONFIG='pkg-config'
+298130f fix(coding): capture OpenCode prompts turns and line changes
