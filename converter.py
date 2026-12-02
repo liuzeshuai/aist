@@ -109,8 +109,6 @@ def main():
     except ValueError:
         raise ValueError(f"无法解析数值: {args[0]}") from None
     result = convert(value, args[1], args[2])
-    if not math.isfinite(result):
-        raise ValueError("换算结果超出可表示范围")
     print(
         f"{format_number(value)} {args[1].lower()} = "
         f"{format_number(result)} {args[2].lower()}"

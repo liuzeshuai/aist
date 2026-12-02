@@ -16,12 +16,18 @@
 
 ## 计算器脚本
 
-`calculator.py` 是一个命令行计算器，支持四则运算（`+ - * /`）、整除（`//`）、取模（`%`）、乘方（`**`）和括号。
+`calculator.py` 是一个命令行计算器，支持四则运算（`+ - * /`）、整除（`//`）、取模（`%`）、乘方（`**`）、括号、位运算（`& | ^ << >> ~`）、数学常量（`pi`、`e`、`tau`）和常用数学函数。采用 AST 白名单求值，不会执行任意代码，并对超大结果做上限保护。
 
 ```bash
 python calculator.py "1 + 2 * 3"       # 直接计算，结果 7
 python calculator.py "(1 + 2) ** 3"    # 结果 27
+python calculator.py "sqrt(2) ** 2"    # 使用数学函数，结果 2.0000000000000004
+python calculator.py "pi * 2 ** 2"     # 使用常量，结果 12.566370614359172
+python calculator.py "0xff + 0b1010"   # 十六进制/二进制字面量，结果 265
+python calculator.py "1 << 8 | 3"      # 位运算，结果 259
 ```
+
+可用函数：`abs` `round` `min` `max` `pow` `sqrt` `floor` `ceil` `log` `log10` `exp` `sin` `cos` `tan` `degrees` `radians`。
 
 ## 单位换算脚本
 

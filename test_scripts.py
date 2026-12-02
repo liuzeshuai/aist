@@ -55,6 +55,49 @@ class CalculatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculator.calculate("1 +")
 
+    def test_constants(self):
+        self.assertAlmostEqual(calculator.calculate("pi"), 3.141592653589793)
+        self.assertAlmostEqual(calculator.calculate("e"), 2.718281828459045)
+        self.assertAlmostEqual(calculator.calculate("tau"), 2 * 3.141592653589793)
+        self.assertAlmostEqual(calculator.calculate("pi * 2 ** 2"), 12.566370614359172)
+
+    def test_functions(self):
+        self.assertAlmostEqual(calculator.calculate("sqrt(16)"), 4)
+        self.assertEqual(calculator.calculate("abs(-5)"), 5)
+        self.assertEqual(calculator.calculate("max(1, 9, 3)"), 9)
+        self.assertEqual(calculator.calculate("min(1, 9, 3)"), 1)
+        self.assertEqual(calculator.calculate("pow(2, 10)"), 1024)
+        self.assertAlmostEqual(calculator.calculate("round(3.14159, 2)"), 3.14)
+        self.assertAlmostEqual(calculator.calculate("log10(1000)"), 3)
+        self.assertAlmostEqual(calculator.calculate("degrees(pi)"), 180)
+        self.assertAlmostEqual(calculator.calculate("sin(0) ** 2 + cos(0) ** 2"), 1)
+        self.assertEqual(calculator.calculate("sqrt(abs(-9))"), 3)
+
+    def test_base_literals_and_bitwise(self):
+        self.assertEqual(calculator.calculate("0xff + 0b1010"), 265)
+        self.assertEqual(calculator.calculate("0o17 & 0b1011"), 11)
+        self.assertEqual(calculator.calculate("1 << 8 | 3"), 259)
+        self.assertEqual(calculator.calculate("~5"), -6)
+        self.assertEqual(calculator.calculate("255 ^ 15"), 240)
+
+    def test_rejects_unknown_names_and_calls(self):
+        for expr in ("nan", "inf", "__import__('os')", "math.sqrt(4)", "sqrt(x=4)"):
+            with self.subTest(expr=expr):
+                with self.assertRaises(ValueError):
+                    calculator.calculate(expr)
+
+    def test_rejects_oversized_bitwise(self):
+        with self.assertRaises(ValueError):
+            calculator.calculate("1 << 9999999")
+        with self.assertRaises(ValueError):
+            calculator.calculate("pow(9, 9999999)")
+        with self.assertRaises(ValueError):
+            calculator.calculate("1.5 << 2")
+
+    def test_function_domain_error(self):
+        with self.assertRaises(ValueError):
+            calculator.calculate("sqrt(-1)")
+
 
 class ConverterTests(unittest.TestCase):
     def test_length(self):
