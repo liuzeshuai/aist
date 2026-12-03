@@ -48,6 +48,41 @@ python converter.py 100 c f        # 温度，结果 212 f
 python converter.py --list         # 列出所有支持的单位
 ```
 
+## 待办事项脚本
+
+`todo.py` 是一个命令行待办工具，数据保存在 `~/.todo.json`，支持截止日期、标签和完成状态。
+
+```bash
+python3 todo.py add "买牛奶" --due 2026-12-05 --tag 生活
+python3 todo.py list            # 只看未完成
+python3 todo.py list --all      # 包含已完成
+python3 todo.py done 1
+python3 todo.py clear --done-only
+```
+
+## 文本处理脚本
+
+`text_utils.py` 提供几个常用的文本处理函数，可直接作为模块导入。
+
+```python
+from text_utils import slugify, truncate, to_snake_case
+
+slugify("Hello World!")        # "hello-world"
+truncate("abcdefghij", 5)      # "ab..."
+to_snake_case("camelCase")     # "camel_case"
+```
+
+## 密码生成器
+
+`password_generator.py` 使用 `secrets` 模块生成随机密码，可控制字符类别、排除易混淆字符，并估算信息熵。
+
+```bash
+python3 password_generator.py                          # 一个 16 位密码
+python3 password_generator.py -l 24 -n 3               # 三个 24 位密码
+python3 password_generator.py --no-symbols -x          # 不含符号和易混淆字符
+python3 password_generator.py -l 20 --entropy          # 同时显示估算熵值
+```
+
 ## 测试
 
 ```bash
