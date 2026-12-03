@@ -29,6 +29,14 @@ python calculator.py "1 << 8 | 3"      # 位运算，结果 259
 
 可用函数：`abs` `round` `min` `max` `pow` `sqrt` `floor` `ceil` `log` `log10` `exp` `sin` `cos` `tan` `degrees` `radians`。
 
+`calc_qwen.py` 是一个独立的精简实现，使用手写递归下降解析器（同样支持 `+ - * / // % **` 和括号，`**` 右结合），可作为学习解析器的小例子：
+
+```bash
+python calc_qwen.py "3 + 4 * 2"     # 结果 11
+python calc_qwen.py "(3 + 4) * 2"   # 结果 14
+python calc_qwen.py "2 ** 3 ** 2"   # 结果 512（右结合）
+```
+
 ## 单位换算脚本
 
 `converter.py` 是一个命令行单位换算工具，支持长度、重量和温度。
