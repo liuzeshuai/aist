@@ -72,6 +72,19 @@ truncate("abcdefghij", 5)      # "ab..."
 to_snake_case("camelCase")     # "camel_case"
 ```
 
+## 数值处理脚本
+
+`num_utils.py` 提供进制转换和整数判断等常用函数，可直接作为模块导入。
+
+```python
+from num_utils import to_base, from_base, digit_sum, is_power_of_two
+
+to_base(255, 16)       # "ff"
+from_base("1010", 2)   # 10
+digit_sum(12345)       # 15
+is_power_of_two(64)    # True
+```
+
 ## 密码生成器
 
 `password_generator.py` 使用 `secrets` 模块生成随机密码，可控制字符类别、排除易混淆字符，并估算信息熵。
