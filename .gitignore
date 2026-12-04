@@ -1,5 +1,7 @@
-.DS_Store
-Thumbs.db
-*.log
+# 本地构建产物 / 大体积二进制
+xmagent-*-linux-*
+*.exe
+
+# Python
 __pycache__/
 *.pyc
